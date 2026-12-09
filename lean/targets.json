@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003253-06A1-abdesselam-projective-padded-correlations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the $\\mathbb{CP}^{N-1}$ model satisfy Abdesselam’s inequality (5) for every nonzero padding $u$?\n\n$$\n\\left\\langle\\mathcal O^{u+a+b}\\right\\rangle\n\\left\\langle\\mathcal O^u\\right\\rangle\n\\ge\n\\left\\langle\\mathcal O^{u+a}\\right\\rangle\n\\left\\langle\\mathcal O^{u+b}\\right\\rangle .\n$$\n\nHere $\\mathcal O_{ij}(z)=|\\langle z_i,z_j\\rangle|^2$ and $\\mathcal O(z)^w=\\prod_{i<j}\\mathcal O_{ij}(z)^{w_{ij}}$. The brackets denote expectation with respect to the free product measure $\\mu$.",
+          "title": "Abdesselam’s Problem 1 on padded correlations in the complex projective model",
+          "value": "The inequality asks whether monomials in the squared spin overlaps have nonnegative covariance under every probability law obtained by weighting the free law by a nontrivial overlap monomial."
+        },
+        "zh": {
+          "statement": "对于每个非零填充多重指标 $u$，$\\mathbb{CP}^{N-1}$ 模型是否满足 Abdesselam 的式 (5)？\n\n$$\n\\left\\langle\\mathcal O^{u+a+b}\\right\\rangle\n\\left\\langle\\mathcal O^u\\right\\rangle\n\\ge\n\\left\\langle\\mathcal O^{u+a}\\right\\rangle\n\\left\\langle\\mathcal O^{u+b}\\right\\rangle .\n$$\n\n这里 $\\mathcal O_{ij}(z)=|\\langle z_i,z_j\\rangle|^2$，$\\mathcal O(z)^w=\\prod_{i<j}\\mathcal O_{ij}(z)^{w_{ij}}$。尖括号表示关于自由乘积测度 $\\mu$ 的期望。",
+          "title": "Abdesselam 问题 1 中复射影模型的带填充相关不等式",
+          "value": "此题检验自由测度经任意非平凡的自旋平方重叠单项式加权后，这些重叠的单项式之间的协方差是否总为非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdelmalek Abdesselam"
+        ],
+        "locator": "arXiv:2207.07603v2, §4, Problem 1, complex projective model (p. 14), and equation (5) (p. 7)",
+        "path": "README.md",
+        "prior_credit": "Abdesselam’s Theorem 2.2 and the Rayleigh calculation in §2 give the large-power comparison through the inverse Kirchhoff polynomial for positive weights on a fixed connected graph. The references to Herbst and Baumgartner in Problem 1 concern zero padding in the orthogonal model.",
+        "revision": "77d9fe229ccc6fb4e5cc2b08cbf1e2f59d83e430",
+        "sha256": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44"
+      },
+      "state": "preparing",
+      "target_digest": "4ffb5f42df4f016dac2bcab7f9ab9b2fc6e25461705c80912e9d9866acc57f76"
+    }
+  }
 }
