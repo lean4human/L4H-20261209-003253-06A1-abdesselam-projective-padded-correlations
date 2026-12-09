@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be any positive integer and take any finite set of sites, numbered $1,\\ldots,p$. Each spin $z_i$ is a unit vector in $\\mathbb C^N$.",
+      "id": "finite-spin-domain",
+      "lean_fragment": "∀ (N p : ℕ), 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under $\\mu$ the spins are independent, each with the $\\mathrm U(N)$-invariant probability law on the unit sphere.",
+      "id": "free-spin-law",
+      "lean_fragment": "let surface := (volume : Measure (EuclideanSpace ℂ (Fin N))).toSphere\n  (surface Set.univ)⁻¹ • surface",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathcal O_{ij}(z)=|\\langle z_i,z_j\\rangle|^2$ and $\\mathcal O(z)^w=\\prod_{i<j}\\mathcal O_{ij}(z)^{w_{ij}}$.",
+      "id": "overlaps-and-indices",
+      "lean_fragment": "(‖⟪(z e.val.1).val, (z e.val.2).val⟫_ℂ‖ ^ 2) ^ w e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the $\\mathbb{CP}^{N-1}$ model satisfy Abdesselam’s inequality (5) for every nonzero padding $u$?\n\n$$\n\\left\\langle\\mathcal O^{u+a+b}\\right\\rangle\n\\left\\langle\\mathcal O^u\\right\\rangle\n\\ge\n\\left\\langle\\mathcal O^{u+a}\\right\\rangle\n\\left\\langle\\mathcal O^{u+b}\\right\\rangle .\n$$",
+      "id": "nonzero-padding-and-inequality",
+      "lean_fragment": "∀ (u a b : AbdesselamProjective.Pair p → ℕ), u ≠ 0 →\n      AbdesselamProjective.moment N p (u + a) *\n          AbdesselamProjective.moment N p (u + b) ≤\n        AbdesselamProjective.moment N p (u + a + b) *\n          AbdesselamProjective.moment N p u",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77d9fe229ccc6fb4e5cc2b08cbf1e2f59d83e430",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative complex projective branch of Problem 1 for every positive dimension, finite volume and nonzero natural padding.",
+      "credit": "Abdelmalek Abdesselam posed Problem 1 in arXiv:2207.07603v1 on 15 July 2022 and retained it in v2 on 2 August 2022. His Theorem 2.2 and Rayleigh calculation treat the large-power limit. Vamshi Jandhyala’s 2026 result treats a coefficient problem for two sites.",
+      "motivation": "Weight the free spin law by a fixed nontrivial monomial in the squared overlaps. Equation (5) asks whether every pair of overlap monomials then has nonnegative covariance.",
+      "statement": "Does the $\\mathbb{CP}^{N-1}$ model satisfy Abdesselam’s inequality (5) for every nonzero padding $u$?\n\n$$\n\\left\\langle\\mathcal O^{u+a+b}\\right\\rangle\n\\left\\langle\\mathcal O^u\\right\\rangle\n\\ge\n\\left\\langle\\mathcal O^{u+a}\\right\\rangle\n\\left\\langle\\mathcal O^{u+b}\\right\\rangle .\n$$\n\nHere $\\mathcal O_{ij}(z)=|\\langle z_i,z_j\\rangle|^2$ and $\\mathcal O(z)^w=\\prod_{i<j}\\mathcal O_{ij}(z)^{w_{ij}}$. The brackets denote expectation with respect to the free product measure $\\mu$.",
+      "title": "Abdesselam’s Problem 1 on padded correlations in the complex projective model"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化原论文问题 1 中复射影模型的肯定命题，量化所有正整数维数、有限格点集和非零自然数填充向量。",
+      "credit": "Abdelmalek Abdesselam 于 2022 年 7 月 15 日在 arXiv:2207.07603v1 提出该问，并于同年 8 月 2 日的 v2 保留。原文定理 2.2 与瑞利性质计算给出大幂次极限结果。Vamshi Jandhyala 于 2026 年解决了两个格点的相关系数问题。",
+      "motivation": "用一个非平凡的平方重叠单项式给自由自旋分布加权后，式 (5) 询问任意两个重叠单项式的协方差是否总为非负。",
+      "statement": "对于每个非零填充多重指标 $u$，$\\mathbb{CP}^{N-1}$ 模型是否满足 Abdesselam 的式 (5)？\n\n$$\n\\left\\langle\\mathcal O^{u+a+b}\\right\\rangle\n\\left\\langle\\mathcal O^u\\right\\rangle\n\\ge\n\\left\\langle\\mathcal O^{u+a}\\right\\rangle\n\\left\\langle\\mathcal O^{u+b}\\right\\rangle .\n$$\n\n这里 $\\mathcal O_{ij}(z)=|\\langle z_i,z_j\\rangle|^2$，$\\mathcal O(z)^w=\\prod_{i<j}\\mathcal O_{ij}(z)^{w_{ij}}$。尖括号表示关于自由乘积测度 $\\mu$ 的期望。",
+      "title": "Abdesselam 问题 1 中复射影模型的带填充相关不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003253-06A1-abdesselam-projective-padded-correlations",
+  "review_scope": {
+    "boundary_cases": "N = 1 gives squared overlaps identically one. For p = 0 or 1 every padding is zero. Taking a = 0 or b = 0 gives equality. A nonzero u remains admissible when it vanishes on some edges.",
+    "correspondence": {
+      "conclusion": "For each such choice, M(u+a+b)M(u) ≥ M(u+a)M(u+b).",
+      "correspondence": "A numbering identifies the sites with Fin p. Phase invariance makes the sphere lift give the same moments as its projective pushforward. The normalized radial cone construction recovers the unitary-invariant sphere law. The frozen Lean compares the same products using the ≤ orientation.",
+      "definitions": "Increasing pairs index the squared complex spin overlaps. A moment integrates their monomial against the product of normalized unitary-invariant sphere probabilities.",
+      "hypotheses": "N is any positive integer. The site set is arbitrary finite. The exponent vectors u, a and b have natural coordinates. The vector u is nonzero and the parity map is trivial.",
+      "reviewer": "site-review-0JUfklKn2nVxVwUsqRujJgIcz5B9RMgcSC8sZPtbbdQ",
+      "scope": "The frozen target is the complex projective finite-exponent branch of equation (5). The same-paper orthogonal branch uses real signed inner products and an even-padding condition. Conjecture 1.1 asks for the unpadded coefficient sums of equation (1).",
+      "source_statement": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4 Problem 1, complex projective branch, p. 14. Equation (5) is on p. 7. The model and parity are defined in §1, and the sphere law is explicit on p. 8."
+    },
+    "dependencies": "The frozen Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 supplies real Euclidean Haar volume, angular measure, product measure and the complex inner product. The exact frozen file elaborated with Lean 4.35.0.",
+    "domains": "Positive integral complex dimension, finite site sets, and natural edge exponent vectors with zero coordinates allowed. The expectations use the free product law and the only nonzero constraint is on the whole padding vector.",
+    "nonvacuity": "For p ≥ 2 one may choose an indicator of any pair as u. For every u the monomial is continuous and equals one at an aligned configuration, hence its free expectation is strictly positive by full support.",
+    "preparer": "site-publication-77d9fe229ccc6fb4e5cc2b08cbf1e2f59d83e430",
+    "reviewer": "site-review-0JUfklKn2nVxVwUsqRujJgIcz5B9RMgcSC8sZPtbbdQ",
+    "source_sha256": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44",
+    "target_digest": "4ffb5f42df4f016dac2bcab7f9ab9b2fc6e25461705c80912e9d9866acc57f76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdelmalek Abdesselam"
+    ],
+    "locator": "arXiv:2207.07603v2, §4, Problem 1, complex projective model (p. 14), and equation (5) (p. 7)",
+    "path": "README.md",
+    "prior_credit": "Abdesselam’s Theorem 2.2 and the Rayleigh calculation in §2 give the large-power comparison through the inverse Kirchhoff polynomial for positive weights on a fixed connected graph. The references to Herbst and Baumgartner in Problem 1 concern zero padding in the orthogonal model.",
+    "revision": "77d9fe229ccc6fb4e5cc2b08cbf1e2f59d83e430",
+    "sha256": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44"
+  },
+  "source_digest": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44",
+  "sources": {
+    "README.md": {
+      "sha256": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Constructions.Pi\nimport Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.LinearAlgebra.Complex.FiniteDimensional\n\nopen MeasureTheory\nopen scoped BigOperators InnerProductSpace ENNReal\n\n/-- The complex unit sphere that lifts the spins in `CP^(N - 1)`. -/\nabbrev AbdesselamProjective.Spin (N : ℕ) : Type :=\n  Metric.sphere (0 : EuclideanSpace ℂ (Fin N)) 1\n\n/-- All unordered pairs of distinct sites, represented by their increasing order. -/\nabbrev AbdesselamProjective.Pair (p : ℕ) : Type :=\n  {e : Fin p × Fin p // e.1 < e.2}\n\n/-- The unit sphere's surface measure from real Euclidean volume, normalized to mass one\nin positive complex dimension. -/\nnoncomputable def AbdesselamProjective.spinMeasure (N : ℕ) :\n    Measure (AbdesselamProjective.Spin N) :=\n  letI := InnerProductSpace.complexToReal (G := EuclideanSpace ℂ (Fin N))\n  let surface := (volume : Measure (EuclideanSpace ℂ (Fin N))).toSphere\n  (surface Set.univ)⁻¹ • surface\n\n/-- The free moment of the monomial with exponent vector `w`. -/\nnoncomputable def AbdesselamProjective.moment (N p : ℕ)\n    (w : AbdesselamProjective.Pair p → ℕ) : ℝ :=\n  ∫ z : Fin p → AbdesselamProjective.Spin N,\n    ∏ e : AbdesselamProjective.Pair p,\n      (‖⟪(z e.val.1).val, (z e.val.2).val⟫_ℂ‖ ^ 2) ^ w e\n      ∂(Measure.pi fun _ : Fin p => AbdesselamProjective.spinMeasure N)\n\n/-- Abdesselam, arXiv:2207.07603v2, §4 Problem 1, complex projective model. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N p : ℕ), 0 < N →\n    ∀ (u a b : AbdesselamProjective.Pair p → ℕ), u ≠ 0 →\n      AbdesselamProjective.moment N p (u + a) *\n          AbdesselamProjective.moment N p (u + b) ≤\n        AbdesselamProjective.moment N p (u + a + b) *\n          AbdesselamProjective.moment N p u\n",
+    "state": "preparing",
+    "target_digest": "4ffb5f42df4f016dac2bcab7f9ab9b2fc6e25461705c80912e9d9866acc57f76"
+  },
+  "target_id": "proposition"
+}
