@@ -24,6 +24,30 @@
           "value": "此题检验自由测度经任意非平凡的自旋平方重叠单项式加权后，这些重叠的单项式之间的协方差是否总为非负。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 gives squared overlaps identically one. For p = 0 or 1 every padding is zero. Taking a = 0 or b = 0 gives equality. A nonzero u remains admissible when it vanishes on some edges.",
+        "correspondence": {
+          "conclusion": "For each such choice, M(u+a+b)M(u) ≥ M(u+a)M(u+b).",
+          "correspondence": "A numbering identifies the sites with Fin p. Phase invariance makes the sphere lift give the same moments as its projective pushforward. The normalized radial cone construction recovers the unitary-invariant sphere law. The frozen Lean compares the same products using the ≤ orientation.",
+          "definitions": "Increasing pairs index the squared complex spin overlaps. A moment integrates their monomial against the product of normalized unitary-invariant sphere probabilities.",
+          "hypotheses": "N is any positive integer. The site set is arbitrary finite. The exponent vectors u, a and b have natural coordinates. The vector u is nonzero and the parity map is trivial.",
+          "reviewer": "site-review-0JUfklKn2nVxVwUsqRujJgIcz5B9RMgcSC8sZPtbbdQ",
+          "scope": "The frozen target is the complex projective finite-exponent branch of equation (5). The same-paper orthogonal branch uses real signed inner products and an even-padding condition. Conjecture 1.1 asks for the unpadded coefficient sums of equation (1).",
+          "source_statement": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4 Problem 1, complex projective branch, p. 14. Equation (5) is on p. 7. The model and parity are defined in §1, and the sphere law is explicit on p. 8."
+        },
+        "dependencies": "The frozen Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 supplies real Euclidean Haar volume, angular measure, product measure and the complex inner product. The exact frozen file elaborated with Lean 4.35.0.",
+        "domains": "Positive integral complex dimension, finite site sets, and natural edge exponent vectors with zero coordinates allowed. The expectations use the free product law and the only nonzero constraint is on the whole padding vector.",
+        "evidence": {
+          "audit_sha256": "8a159e0bb2077b7ec2e6805c3870c3743d3679841e0edd5d60619f9218755bbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9a6afbad4ab9214195f51d88e1689a495c1fac5a4887473147a13257fd735d3"
+        },
+        "nonvacuity": "For p ≥ 2 one may choose an indicator of any pair as u. For every u the monomial is continuous and equals one at an aligned configuration, hence its free expectation is strictly positive by full support.",
+        "preparer": "site-publication-77d9fe229ccc6fb4e5cc2b08cbf1e2f59d83e430",
+        "reviewer": "site-review-0JUfklKn2nVxVwUsqRujJgIcz5B9RMgcSC8sZPtbbdQ",
+        "source_sha256": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44",
+        "target_digest": "4ffb5f42df4f016dac2bcab7f9ab9b2fc6e25461705c80912e9d9866acc57f76"
+      },
       "source": {
         "authors": [
           "Abdelmalek Abdesselam"
@@ -34,7 +58,7 @@
         "revision": "77d9fe229ccc6fb4e5cc2b08cbf1e2f59d83e430",
         "sha256": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ffb5f42df4f016dac2bcab7f9ab9b2fc6e25461705c80912e9d9866acc57f76"
     }
   }

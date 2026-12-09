@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension 1 every squared overlap is one. For zero or one site the padding hypothesis is unsatisfiable.",
+      "clause": "finite-spin-domain",
+      "conclusion": "The inequality applies to every free complex projective system prescribed in the source.",
+      "definitions": "Fin p labels the sites and Spin N is the metric unit sphere in EuclideanSpace ℂ (Fin N).",
+      "dependencies": "The Euclidean-space norm and the sphere subtype encode the complex unit vectors of §1.",
+      "hypotheses": "The target imposes positive dimension. The sphere subtype enforces unit norm at every site.",
+      "nonvacuity": "For N ≥ 1 and p ≥ 2 the sphere and the space of nonzero index vectors are inhabited.",
+      "quantifiers": "Every positive complex dimension N and every finite site count p are quantified.",
+      "scope_and_credit": "The complex projective branch of Abdesselam’s Problem 1 applies to any finite volume. Its moments depend only on the ordered indexing of site pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 1 the construction gives uniform angular measure on the unit circle.",
+      "clause": "free-spin-law",
+      "conclusion": "The angular law is the unique invariant sphere probability by transitivity of the compact unitary group.",
+      "definitions": "The normalized angular measure is obtained from real Euclidean Haar volume. Measure.pi takes its product over Fin p.",
+      "dependencies": "Mathlib HaarToSphere gives the radial cone formula and finite positive sphere mass in positive dimension. Constructions.Pi gives the finite product measure.",
+      "hypotheses": "For N > 0 the real dimension is 2N. The unit ball has finite positive volume and unitary maps preserve radii and volume.",
+      "nonvacuity": "The sphere measure and its product have full support. Every padding monomial takes value one on an aligned spin configuration.",
+      "quantifiers": "Each of the finitely many sites uses the same one-spin probability law independently.",
+      "scope_and_credit": "The free expectation is described in §1 and the product of U(N)-invariant probabilities is explicit in §2, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero exponent supplies factor one and a zero overlap is allowed. The empty product is one.",
+      "clause": "overlaps-and-indices",
+      "conclusion": "The integral is the free moment of the original projective monomial.",
+      "definitions": "Pair p chooses the increasing representative. The integrand uses the squared complex norm of the Hermitian inner product raised to the natural exponent.",
+      "dependencies": "Mathlib PiL2 supplies the Hermitian inner product and finite products use the subtype of increasing pairs.",
+      "hypotheses": "The inner product is between unit vectors. The squared norm makes the observable phase invariant at each site.",
+      "nonvacuity": "Every finite index vector is represented by a total function on Pair p. The integrand is continuous and bounded by one.",
+      "quantifiers": "The product includes every pair of distinct sites exactly once and accepts every natural exponent at each pair.",
+      "scope_and_credit": "The paper’s §1 lift from projective space to complex unit vectors gives exactly these observables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Padding may vanish on individual edges. Taking a = 0 or b = 0 gives equality.",
+      "clause": "nonzero-padding-and-inequality",
+      "conclusion": "The product M(u+a)M(u+b) is at most M(u+a+b)M(u), the affirmative assertion of equation (5).",
+      "definitions": "Vector addition is pointwise. The four moment factors use u+a+b, u, u+a and u+b.",
+      "dependencies": "AbdesselamProjective.moment supplies an integral over the same free measure in all four factors.",
+      "hypotheses": "The projective parity map is trivial. Equation (5) is the m=0 member of the padded coefficient-wise GKS 2 family and uses the free law.",
+      "nonvacuity": "When p ≥ 2 a padding supported on a single pair is admissible. The normalized monomial weighting is defined because M(u) > 0.",
+      "quantifiers": "For each positive N and finite p, the target ranges over all u, a and b with natural coordinates and u ≠ 0.",
+      "scope_and_credit": "Problem 1 dates to Abdesselam’s 15 July 2022 v1 and appears in §4, p. 14 of the 2 August 2022 v2. Theorem 2.2 gives large-power asymptotics. Jandhyala’s 2026 coefficient result uses a single pair of sites.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9a6afbad4ab9214195f51d88e1689a495c1fac5a4887473147a13257fd735d3",
+  "repository": "lean4human/L4H-20261209-003253-06A1-abdesselam-projective-padded-correlations",
+  "reviewer_operation": "site-review-0JUfklKn2nVxVwUsqRujJgIcz5B9RMgcSC8sZPtbbdQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean match the free spin domain, all pair observables, the full natural vector quantifiers and the four factors of equation (5). The source defines the complex projective parity map to be trivial and uses m=0 in equation (5). The normalized angular law is invariant under U(N), and independence is supplied by the finite product. The affirmative inequality is at finite exponents. The paper proves large-power asymptotics and the Kirchhoff comparison, and Jandhyala’s later coefficient theorem is for two sites. The complete finite-exponent inequality for all site counts remains unsupported by the proof evidence reviewed.",
+  "source_digest": "bc75a6edd5618727524e18aa7c3b064f406253a1a375d1e9d46207065b280a44",
+  "target_id": "proposition"
+}
